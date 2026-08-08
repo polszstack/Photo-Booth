@@ -316,7 +316,7 @@
               <path d="M9 14 4 9l5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
               <path d="M4 9h10a6 6 0 0 1 0 12h-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
-            New Print
+            New Shot
           </button>
           <button
             @click="downloadPhoto"
@@ -328,7 +328,7 @@
               <path d="M12 3v12m0 0-4-4m4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
               <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
-            {{ state.isDownloading ? 'Preparing…' : 'Save Print' }}
+            {{ state.isDownloading ? 'Preparing…' : 'Save To Gallery' }}
           </button>
         </div>
 
