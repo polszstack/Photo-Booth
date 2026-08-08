@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Camera Test</title>
+</head>
+<body>
+    <h1>Camera Test</h1>
+    <video id="video" autoplay playsinline style="width:100%;max-width:400px;background:#ccc;"></video>
+    <br>
+    <button onclick="startCamera()">Start Camera</button>
+    <button onclick="stopCamera()">Stop Camera</button>
+    <pre id="log"></pre>
+
+    <script>
+        const video = document.getElementById('video');
+        const log = document.getElementById('log');
+        let stream = null;
+
+        function logMessage(msg) {
+            log.textContent += msg + '\n';
+            console.log(msg);
+        }
+
+        async function startCamera() {
+            logMessage('1. Starting camera...');
+            try {
+                logMessage('2. Checking getUserMedia...');
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    logMessage('❌ getUserMedia not available!');
+                    return;
+                }
+                logMessage('✅ getUserMedia available');
+
+                logMessage('3. Requesting camera...');
+                stream = await navigator.mediaDevices.getUserMedia({ 
+                    video: true 
+                });
+                logMessage('✅ Got stream! Tracks: ' + stream.getTracks().length);
+
+                video.srcObject = stream;
+                await video.play();
+                logMessage('✅ Video playing!');
+
+            } catch (err) {
+                logMessage('❌ Error: ' + err.message);
+                logMessage('Error name: ' + err.name);
+                logMessage('Stack: ' + err.stack);
+            }
+        }
+
+        function stopCamera() {
+            if (stream) {
+                stream.getTracks().forEach(t => t.stop());
+                stream = null;
+                video.srcObject = null;
+                logMessage('⏹ Camera stopped');
+            }
+        }
+
+        logMessage('Page loaded. Click "Start Camera"');
+    </script>
+</body>
+</html>
